@@ -101,6 +101,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const data = await res.json();
                 if (data.success !== 'true' && data.success !== true) throw new Error('formsubmit');
 
+                if (typeof gtag === 'function') gtag('event', 'generate_lead', { form_name: 'contact' });
                 btn.textContent = 'Demande envoyée — merci';
                 btn.classList.add('btn-success');
                 setTimeout(() => {
